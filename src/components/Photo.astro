@@ -1,0 +1,32 @@
+---
+// Shows src/assets/photos/<name>.jpg, or a plain labelled block while the photo is missing.
+import { Image } from 'astro:assets';
+import { business } from '../settings.ts';
+import { findPhoto } from '../lib/photos.ts';
+import { t, ui } from '../lib/i18n.ts';
+import type { Lang } from '../lib/types.ts';
+
+interface Props { name: string; lang: Lang; class?: string; sizes?: string; priority?: boolean }
+const { name, lang, class: className = '', sizes = '100vw', priority = false } = Astro.props;
+const photo = findPhoto(name);
+const alt = t(business.photos[name] ?? name, lang);
+// Different ridge lines, so neighbouring placeholders do not look identical.
+const ridges = [
+  'M0 58 L22 40 L38 49 L63 27 L82 44 L100 34 V100 H0Z',
+  'M0 38 L18 47 L41 30 L58 52 L79 41 L100 55 V100 H0Z',
+  'M0 50 L30 31 L52 45 L70 38 L100 58 V100 H0Z',
+];
+const ridge = ridges[[...name].reduce((n, c) => n + c.charCodeAt(0), 0) % ridges.length];
+---
+{photo ? (
+  <Image src={photo} alt={alt} widths={[480, 800, 1200, 1800].filter((w) => w <= photo.width).concat(photo.width < 480 ? photo.width : [])} sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'} fetchpriority={priority ? 'high' : 'auto'} class:list={['object-cover', className]} />
+) : (
+  <div class:list={['relative overflow-hidden bg-brand/20', className]} role="img" aria-label={alt}>
+    <svg class="absolute inset-0 size-full text-brand" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <path d={ridge} fill="currentColor" opacity=".32" />
+      <path d="M0 68 H100 V100 H0Z" fill="currentColor" opacity=".55" />
+    </svg>
+    <p class="absolute bottom-0 left-0 max-w-full bg-paper px-3 py-2 text-sm leading-snug">{ui[lang].photo}: {alt}</p>
+  </div>
+)}

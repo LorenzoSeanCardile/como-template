@@ -1,0 +1,6 @@
+{
+  // Must match the Worker name in your Cloudflare dashboard.
+  "name": "como-template",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

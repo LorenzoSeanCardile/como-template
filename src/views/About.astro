@@ -1,0 +1,30 @@
+---
+import { business } from '../settings.ts';
+import { t, ui } from '../lib/i18n.ts';
+import type { Lang } from '../lib/types.ts';
+import Photo from '../components/Photo.astro';
+const { lang } = Astro.props as { lang: Lang };
+const { about, gallery, show } = business;
+---
+<div class="wrap grid gap-12 py-14 md:py-20 lg:grid-cols-[6fr_5fr] lg:gap-20">
+  <div>
+    <h1 class="title-xl">{t(about.title, lang)}</h1>
+    <div class="mt-8 max-w-[58ch] space-y-5 text-lg">
+      {about.paragraphs.map((p) => <p>{t(p, lang)}</p>)}
+    </div>
+  </div>
+  <Photo name="about" lang={lang} priority sizes="(min-width: 1024px) 42vw, 100vw" class="aspect-[4/5] w-full" />
+</div>
+{show.gallery && (
+  <section class="border-t border-ink/15 bg-white py-16 md:py-24">
+    <div class="wrap">
+      <h2 class="title-lg">{ui[lang].photos}</h2>
+      <div class="mt-10 grid grid-cols-2 gap-2 md:grid-cols-6 md:gap-3">
+        {gallery.map((name, i) => (
+          <Photo name={name} lang={lang} sizes="(min-width: 768px) 60vw, 100vw"
+            class={`w-full h-56 md:h-96 ${['col-span-2 md:col-span-4', 'col-span-2 md:col-span-2', 'col-span-2 md:col-span-3', 'col-span-2 md:col-span-3'][i % 4]}`} />
+        ))}
+      </div>
+    </div>
+  </section>
+)}

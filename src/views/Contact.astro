@@ -1,0 +1,47 @@
+---
+import { business } from '../settings.ts';
+import { t, ui } from '../lib/i18n.ts';
+import { mapLink, telLink } from '../lib/helpers.ts';
+import type { Lang } from '../lib/types.ts';
+import Actions from '../components/Actions.astro';
+import Hours from '../components/Hours.astro';
+const { lang } = Astro.props as { lang: Lang };
+const { address: a, form } = business;
+const s = ui[lang];
+const field = 'mt-2 block w-full rounded-[2px] border border-ink/60 bg-white px-4 py-3 text-ink';
+---
+<div class="wrap py-14 md:py-20">
+  <h1 class="title-xl max-w-[14ch]">{t(business.contact.title, lang)}</h1>
+  <p class="mt-6 max-w-[56ch] text-xl">{t(business.contact.intro, lang)}</p>
+  <div class="mt-8"><Actions lang={lang} /></div>
+
+  <div class="mt-16 grid gap-12 border-t border-ink/25 pt-10 md:grid-cols-2 md:gap-20">
+    <div>
+      <h2 class="title-md">{s.where}</h2>
+      <address class="mt-4 text-lg not-italic">{a.street}<br />{a.postcode} {a.town} ({a.province})</address>
+      <a class="link inline-block py-3" href={mapLink(business)}>{s.map}</a>
+      <p class="mt-4 text-lg">
+        <a class="link inline-block py-2" href={telLink(business.phone)}>{business.phone}</a><br />
+        <a class="link inline-block break-all py-2" href={`mailto:${business.email}`}>{business.email}</a>
+      </p>
+    </div>
+    <div>
+      <h2 class="title-md mb-4">{t(business.hoursTitle, lang)}</h2>
+      <Hours lang={lang} />
+    </div>
+  </div>
+</div>
+
+{form.on && (
+  <section class="border-t border-ink/15 bg-white">
+    <form action={form.action} method="POST" class="wrap grid gap-6 py-16 md:py-24 [&>*]:max-w-[40rem]">
+      <h2 class="title-lg">{s.formTitle}</h2>
+      {Object.entries(form.hiddenFields ?? {}).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
+      <label>{s.name}<input class={field} name="name" autocomplete="name" required /></label>
+      <label>Email<input class={field} type="email" name="email" autocomplete="email" required /></label>
+      <label>{s.message}<textarea class={field} name="message" rows="6" required></textarea></label>
+      <p>{s.privacy} <a class="link" href={form.privacyUrl}>{s.privacyLink}</a></p>
+      <button class="btn btn-main justify-self-start cursor-pointer">{s.send}</button>
+    </form>
+  </section>
+)}

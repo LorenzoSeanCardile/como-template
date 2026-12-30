@@ -1,0 +1,36 @@
+---
+// One file makes every page in every language.
+import { business } from '../settings.ts';
+import { pageKeys, pageUrl, t, ui, type PageKey } from '../lib/i18n.ts';
+import type { Lang } from '../lib/types.ts';
+import Layout from '../layouts/Layout.astro';
+import Home from '../views/Home.astro';
+import Offer from '../views/Offer.astro';
+import About from '../views/About.astro';
+import Contact from '../views/Contact.astro';
+
+export function getStaticPaths() {
+  return business.languages.flatMap((lang) =>
+    pageKeys.map((page) => ({
+      params: { path: pageUrl(business, page, lang).replace(/^\/|\/$/g, '') || undefined },
+      props: { lang, page },
+    })),
+  );
+}
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const label = page === 'offer' ? ui[lang].offer[business.type] : ui[lang][page];
+const title = page === 'home' ? t(business.home.title, lang) : `${label} | ${business.name}, ${business.address.town}`;
+const description = {
+  home: t(business.home.description, lang),
+  offer: t(business.offer.intro, lang),
+  about: t(business.about.paragraphs[0], lang),
+  contact: t(business.contact.intro, lang),
+}[page];
+---
+<Layout lang={lang} page={page} title={title} description={description}>
+  {page === 'home' && <Home lang={lang} />}
+  {page === 'offer' && <Offer lang={lang} />}
+  {page === 'about' && <About lang={lang} />}
+  {page === 'contact' && <Contact lang={lang} />}
+</Layout>

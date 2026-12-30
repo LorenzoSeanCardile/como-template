@@ -1,0 +1,40 @@
+{
+  "_comment": "Edit freely. Matching is case-insensitive. 'it' and 'en' are copy rules (fixed by rewriting). 'fakeCompanies' and 'placeholders' are hard fails.",
+  "en": [
+    "elevate", "elevated", "unlock", "unleash", "seamless", "seamlessly", "effortless", "effortlessly",
+    "empower", "empowering", "transform your", "transformative", "journey", "crafted with", "carefully crafted",
+    "curated", "nestled", "in the heart of", "tapestry", "delve", "vibrant", "in today's fast-paced world", "in today's digital age",
+    "whether you're", "more than just", "look no further", "take it to the next level", "next level",
+    "game-changer", "game changer", "cutting-edge", "state-of-the-art", "world-class", "best-in-class",
+    "passionate team", "quality you can trust", "your trusted partner", "we pride ourselves",
+    "where tradition meets", "where passion meets", "experience the difference", "unparalleled", "unrivaled",
+    "frictionless", "bespoke", "intelligent", "autonomous", "revolutionize", "revolutionary", "harness",
+    "dive into", "embark", "testament to", "a symphony of", "culinary journey", "hidden gem",
+    "get started", "join us today", "discover the magic", "redefine", "redefining", "immerse yourself",
+    "elevate your experience", "tailored to your needs", "one-stop shop", "second to none"
+  ],
+  "it": [
+    "nel cuore di", "un viaggio tra", "un viaggio nei sapori", "passione e tradizione", "tradizione e innovazione",
+    "esperienza unica", "un'esperienza unica", "esperienza indimenticabile", "immerso nella natura",
+    "immersa nella natura", "scopri la nostra storia", "scopri di più", "lasciati conquistare",
+    "lasciati trasportare", "eleva la tua", "elevare la tua", "trasforma la tua", "a 360 gradi",
+    "eccellenza", "all'avanguardia", "di alta qualità", "qualità superiore", "su misura per te",
+    "il tuo partner di fiducia", "partner di fiducia", "team di professionisti appassionati",
+    "con passione e dedizione", "passione e dedizione", "dove la tradizione incontra", "un angolo di paradiso",
+    "magia", "magica atmosfera", "atmosfera magica", "senza soluzione di continuità", "inizia ora",
+    "unisciti a noi", "non cercare oltre", "oggi stesso", "nell'era digitale", "nel mondo frenetico di oggi",
+    "che tu sia", "molto più di un", "un must", "gemma nascosta", "sapori autentici", "autentica esperienza"
+  ],
+  "fakeCompanies": [
+    "acme", "acme corp", "globaltech", "global tech inc", "novasystems", "nova systems", "vertex inc",
+    "vertex solutions", "initech", "globex", "umbrella corp", "stark industries", "wayne enterprises",
+    "hooli", "contoso", "fabrikam", "northwind", "lorem corp", "techcorp", "innovate inc"
+  ],
+  "placeholders": [
+    "lorem ipsum", "dolor sit amet", "example.com", "example.org", "(555)", "555-0", "john doe", "jane doe",
+    "mario rossi", "[your", "[insert", "[company", "[date]", "[nome", "[inserire", "123 main", "main street",
+    "your business name", "company name", "nome azienda", "via roma 1,", "/api/placeholder",
+    "via.placeholder.com", "placehold.co", "placekitten", "pravatar.cc", "randomuser.me", "ui-avatars.com",
+    "picsum.photos", "todo:", "fixme", "coming soon", "prossimamente"
+  ]
+}

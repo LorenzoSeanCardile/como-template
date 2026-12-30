@@ -1,0 +1,14 @@
+---
+import { business } from '../settings.ts';
+import { pageUrl, ui } from '../lib/i18n.ts';
+import Layout from '../layouts/Layout.astro';
+const lang = business.languages[0];
+const s = ui[lang];
+---
+<Layout lang={lang} title={`${s.notFound} | ${business.name}`} description={s.notFoundText}>
+  <div class="wrap py-24 md:py-36">
+    <h1 class="title-xl max-w-[12ch]">{s.notFound}</h1>
+    <p class="mt-8 text-xl">{s.notFoundText}</p>
+    <a href={pageUrl(business, 'home', lang)} class="btn btn-main mt-8">{s.backHome}</a>
+  </div>
+</Layout>

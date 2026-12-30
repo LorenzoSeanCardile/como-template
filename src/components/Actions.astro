@@ -1,0 +1,12 @@
+---
+import { business } from '../settings.ts';
+import { actions } from '../lib/helpers.ts';
+import type { Lang } from '../lib/types.ts';
+interface Props { lang: Lang; max?: number; onDark?: boolean }
+const { lang, max = 3, onDark = false } = Astro.props;
+---
+<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+  {actions(business, lang).slice(0, max).map((a, i) => (
+    <a href={a.href} class:list={['btn', i ? 'btn-line' : onDark ? 'bg-accent text-brand hover:bg-white' : 'btn-main']}>{a.label}</a>
+  ))}
+</div>

@@ -1,0 +1,27 @@
+---
+import { business } from '../settings.ts';
+import { pageKeys, pageUrl, ui, type PageKey } from '../lib/i18n.ts';
+import { mapLink, telLink } from '../lib/helpers.ts';
+import type { Lang } from '../lib/types.ts';
+const { lang } = Astro.props as { lang: Lang };
+const a = business.address;
+const label = (key: PageKey) => (key === 'offer' ? ui[lang].offer[business.type] : ui[lang][key]);
+---
+<footer class="bg-ink text-paper">
+  <div class="wrap grid gap-10 py-14 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <p class="font-display text-3xl">{business.name}</p>
+      <p class="mt-4">{a.street}<br />{a.postcode} {a.town} ({a.province})</p>
+      <p class="mt-4">{ui[lang].vat} {business.vatNumber}</p>
+    </div>
+    <ul>
+      {pageKeys.map((key) => <li><a class="inline-block py-1.5 hover:underline" href={pageUrl(business, key, lang)}>{label(key)}</a></li>)}
+    </ul>
+    <ul>
+      <li><a class="inline-block py-1.5 hover:underline" href={telLink(business.phone)}>{business.phone}</a></li>
+      <li><a class="inline-block break-all py-1.5 hover:underline" href={`mailto:${business.email}`}>{business.email}</a></li>
+      <li><a class="inline-block py-1.5 hover:underline" href={mapLink(business)}>{ui[lang].map}</a></li>
+      {business.form.privacyUrl && <li><a class="inline-block py-1.5 hover:underline" href={business.form.privacyUrl}>{ui[lang].privacyLink}</a></li>}
+    </ul>
+  </div>
+</footer>

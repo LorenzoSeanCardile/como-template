@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource-variable/archivo/wght.css';
+
+/* Colours and fonts come from "look" in the business file. Layout.astro fills the --look-* values. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #fff;
+  --color-brand: var(--look-brand);
+  --color-accent: var(--look-accent);
+  --color-paper: var(--look-paper);
+  --color-ink: var(--look-ink);
+  --font-display: var(--look-display);
+  --font-body: 'Archivo Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 6rem; }
+  body { @apply bg-paper text-ink font-body text-[1.0625rem] leading-relaxed; }
+  h1, h2, h3 { @apply font-display text-balance; font-optical-sizing: auto; }
+  a, button, summary, input, textarea { outline-offset: 4px; }
+  :focus-visible { outline: 2px solid currentColor; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12; }
+  .title-xl { @apply text-[clamp(2.75rem,8vw,6.5rem)] leading-[0.98] tracking-[-0.02em]; }
+  .title-lg { @apply font-medium text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.05] tracking-[-0.01em]; }
+  .title-md { @apply font-semibold text-2xl leading-tight; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center rounded-[2px] px-6 py-3 text-center font-semibold; }
+  .btn-main { @apply bg-brand text-white hover:bg-ink; }
+  .btn-line { @apply border border-current hover:bg-ink hover:text-white hover:border-ink; }
+  .link { @apply underline decoration-1 underline-offset-[0.3em] hover:decoration-2; }
+}

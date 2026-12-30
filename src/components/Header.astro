@@ -1,0 +1,54 @@
+---
+import { business } from '../settings.ts';
+import { pageKeys, pageUrl, ui, type PageKey } from '../lib/i18n.ts';
+import type { Lang } from '../lib/types.ts';
+interface Props { lang: Lang; page?: PageKey }
+const { lang, page } = Astro.props;
+const label = (key: PageKey) => (key === 'offer' ? ui[lang].offer[business.type] : ui[lang][key]);
+const languageNames = { it: 'Italiano', en: 'English', de: 'Deutsch' };
+---
+<header class="relative z-10 border-b border-ink/15 bg-paper">
+  <div class="wrap flex min-h-18 items-center justify-between gap-6">
+    <a href={pageUrl(business, 'home', lang)} class="py-3 font-display text-xl font-semibold leading-tight">{business.name}</a>
+
+    <div class="hidden items-center gap-8 md:flex">
+      <nav class="flex gap-7">
+        {pageKeys.slice(1).map((key) => (
+          <a href={pageUrl(business, key, lang)} aria-current={key === page ? 'page' : undefined}
+            class="py-3 underline-offset-8 hover:underline aria-[current=page]:underline">{label(key)}</a>
+        ))}
+      </nav>
+      {business.languages.length > 1 && (
+        <nav aria-label={ui[lang].language} class="flex gap-3 border-l border-ink/25 pl-6">
+          {business.languages.map((l) => (
+            <a href={pageUrl(business, page ?? 'home', l)} hreflang={l} lang={l} aria-label={languageNames[l]} aria-current={l === lang ? 'true' : undefined}
+              class="px-1 py-3 uppercase aria-[current=true]:font-bold hover:underline">{l}</a>
+          ))}
+        </nav>
+      )}
+    </div>
+
+    <!-- Phone menu: plain HTML, works without JavaScript. -->
+    <details class="group md:hidden">
+      <summary class="flex min-h-12 cursor-pointer list-none items-center font-semibold [&::-webkit-details-marker]:hidden">
+        <span class="group-open:hidden">{ui[lang].menu}</span><span class="hidden group-open:inline">{ui[lang].closeMenu}</span>
+      </summary>
+      <div class="absolute inset-x-0 top-full border-b border-ink/15 bg-paper px-5 pb-6">
+        <nav class="flex flex-col">
+          {pageKeys.map((key) => (
+            <a href={pageUrl(business, key, lang)} aria-current={key === page ? 'page' : undefined}
+              class="border-t border-ink/15 py-3 font-display text-2xl aria-[current=page]:underline underline-offset-8">{label(key)}</a>
+          ))}
+        </nav>
+        {business.languages.length > 1 && (
+          <nav aria-label={ui[lang].language} class="flex gap-6 border-t border-ink/15 pt-4">
+            {business.languages.map((l) => (
+              <a href={pageUrl(business, page ?? 'home', l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}
+                class="py-2 aria-[current=true]:font-bold">{languageNames[l]}</a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </details>
+  </div>
+</header>
